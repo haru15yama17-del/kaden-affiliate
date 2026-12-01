@@ -55,8 +55,6 @@ const editorialNotes: Record<string, ReactNode> = {
     <>
       <p>
         トリア FRXは、メーカーが「フラクショナルレーザー」方式の家庭用美顔器として案内している製品です。
-        メーカーは、使用者を対象とした調査で肌のトーンや質感の変化を実感した人がいたと公表しています（効果には個人差があります）。
-        また、メーカーは「アメリカFDA認可」と公表しています。これはアメリカでの認可についての表記で、日本国内での効能効果を示すものではありません。
       </p>
       <p className="mt-2">
         <strong>気になる点：</strong>
@@ -70,8 +68,6 @@ const editorialNotes: Record<string, ReactNode> = {
     <>
       <p>
         Re・De Suhada（型名FM01A）は、EMS・LED（赤・青）・振動・温熱を搭載したスティック型の美顔器です。
-        メーカーは「独自の周波数で動かしづらい筋肉を刺激し、気になる部分をリフトケアする」と説明しています。
-        なお、公式の注釈ではここでの「リフトケア」は「肌を引き上げるように機器を動かすこと」を指しています。
         本体質量は約50gで、コスメポーチに収まるサイズとメーカーが案内しています。
       </p>
       <p className="mt-2">
@@ -88,7 +84,7 @@ export async function generateMetadata() {
   return buildMetadata({
     title: TITLE,
     description:
-      "トリア 美顔器 FRX（フラクショナルレーザー）とRe・De Suhada（EMS・LED・温熱）の違いを、方式・価格・使用条件・デメリットで比較。メーカー公式サイトで確認できた情報をもとに、向き不向きと選び方を編集部が解説します。",
+      "トリア 美顔器 FRX（フラクショナルレーザー）とRe・De Suhada（EMS・LED・温熱）の違いを、方式・使用条件・デメリットで比較。メーカー公式サイトで確認できた情報をもとに、向き不向きと選び方を編集部が解説します。",
     path: PATH,
     type: "article",
     modifiedTime: "2026-12-01",
@@ -97,8 +93,16 @@ export async function generateMetadata() {
 
 export default async function BigankiKoukaiPage() {
   const all = await getAllProducts();
-  const tria = all.find((p) => p.slug === "tria-frx-beautydevice")!;
-  const rede = all.find((p) => p.slug === "rede-suhada-fm01a")!;
+  const triaData = all.find((p) => p.slug === "tria-frx-beautydevice")!;
+  const redeData = all.find((p) => p.slug === "rede-suhada-fm01a")!;
+  // この記事だけの表示調整：認可・使用者調査の訴求と、価格差を前提にした表現は出さない（価格は「要確認」のため）
+  const tria: Product = {
+    ...triaData,
+    pros: triaData.pros.filter((x) => !x.includes("FDA")),
+    bestFor: triaData.bestFor.map((x) => x.replace("初期費用がかかっても、", "")),
+    notFor: triaData.notFor.filter((x) => !x.includes("予算")),
+  };
+  const rede: Product = { ...redeData, bestFor: redeData.bestFor.filter((x) => !x.includes("予算")) };
   const items = [tria, rede];
   const compactItems = items.map((p) => ({
     ...p,
@@ -211,11 +215,11 @@ export default async function BigankiKoukaiPage() {
         </p>
         <ul className="space-y-2 text-sm font-medium text-ink">
           <li>
-            💴 <strong>まずは手の届きやすい価格・軽さで始めたい</strong>　→{" "}
+            🪶 <strong>軽さ・持ち運びやすさを重視して始めたい</strong>　→{" "}
             <span className="text-accent">Re・De Suhada</span>
           </li>
           <li>
-            🔬 <strong>初期費用がかかっても、レーザー方式のケアを検討したい</strong>　→{" "}
+            🔬 <strong>レーザー方式のケアを検討したい</strong>　→{" "}
             <span className="text-accent">トリア FRX</span>
           </li>
         </ul>
@@ -236,9 +240,9 @@ export default async function BigankiKoukaiPage() {
       </p>
 
       <p>
-        美顔器は「買ったあとに使わなくなった」「思っていた使い方と違った」と後悔しやすい家電です。
-        この記事では、方式も価格帯も異なる<strong>トリア FRX</strong>と<strong>Re・De Suhada</strong>の2台について、
-        メーカー公式サイトで確認できた事実をもとに、デメリットと選び方を整理します。
+        美顔器は、後悔しないために使い方を確認して選びたい家電です。
+        この記事では、方式の異なる<strong>トリア FRX</strong>と<strong>Re・De Suhada</strong>の2台について、
+        メーカー公式サイトで確認できた事実をもとに、デメリットと選び方を整理します（期間限定のセール欄を除きます。セール欄の出典は欄内に記載しています）。
       </p>
       <p>
         掲載内容は公式サイトの記載に基づく編集部の解説であり、実機を使った体験談ではありません。
@@ -289,7 +293,7 @@ export default async function BigankiKoukaiPage() {
         <strong>価格：</strong>
         両商品の価格は要確認（時期により変動）です。
         定期契約などを選ぶ場合は、支払総額・契約期間・解約条件も公式サイトで確認してください。
-        予算に合わせて選べますが、安さだけでなく使用条件や続けやすさも合わせて検討してください。
+        価格だけでなく、使用条件や続けやすさも合わせて検討してください。
       </p>
       <p>
         <strong>続けやすさ：</strong>
@@ -308,7 +312,7 @@ export default async function BigankiKoukaiPage() {
           </thead>
           <tbody className="text-ink/75">
             <tr className="border-t border-ink/10">
-              <td className="p-3 font-medium text-ink/60">公式サイト表示価格</td>
+              <td className="p-3 font-medium text-ink/60">購入時の価格</td>
               <td className="p-3">要確認（時期により変動）</td>
               <td className="p-3">要確認（時期により変動）</td>
             </tr>
@@ -341,7 +345,6 @@ export default async function BigankiKoukaiPage() {
         </table>
         <p className="px-3 pb-3 pt-1 text-xs text-ink/45">
           ※メーカー公式サイトの記載をもとにした表です。空欄は記載を確認できなかった項目です。
-          ※FRXの価格は、公式サイトで税込の明記を確認できていません。
           方式が異なるため、出力・波長などの数値は比較していません。最新情報は必ず公式サイトでご確認ください。
         </p>
       </div>
@@ -350,17 +353,17 @@ export default async function BigankiKoukaiPage() {
         <p className="font-bold text-accent">2台は「別の選択肢」</p>
         <p className="mt-1">
           レーザー方式でじっくり続けるFRXと、軽量で気軽に使えるSuhada。
-          どちらが上というより、予算・継続できる時間・使いたい部位で選び分ける2台です。
+          どちらが上というより、方式・継続できる時間・使いたい部位で選び分ける2台です。
         </p>
       </div>
 
       {/* ── まとめ ── */}
       </section>
 <section className="reading-section">
-<h2>まとめ：予算と続けやすさから逆算して選ぶ</h2>
+<h2>まとめ：方式と続けやすさから逆算して選ぶ</h2>
       <p>
-        初期費用がかかっても、12週間単位でじっくり続けられるならレーザー方式の<strong>トリア FRX</strong>、
-        まずは価格を抑えて軽く始めたいなら<strong>Re・De Suhada</strong>という選び分けになります。
+        12週間単位でじっくり続けられるならレーザー方式の<strong>トリア FRX</strong>、
+        軽量で持ち運びやすいタイプから始めたいなら<strong>Re・De Suhada</strong>という選び分けになります。
         どちらも使用できない条件・部位が公式に示されているため、購入前に必ず公式サイトで最新の条件と価格をご確認ください。
       </p>
 
