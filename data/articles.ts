@@ -68,7 +68,7 @@ export const articles: Article[] = [
   },
   {
     slug: "biganki-koukai",
-    title: "美顔器は後悔する？トリアFRXとRe・De Suhadaのデメリットと選び方",
+    title: "トリア 美顔器 FRXは後悔する？Re・De Suhadaとの違いとデメリット・選び方",
     category: "beauty",
     description: "トリア FRX（フラクショナルレーザー）とRe・De Suhada（EMS・LED・温熱）を方式・価格・使用条件で比較",
   },

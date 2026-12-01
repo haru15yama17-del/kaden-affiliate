@@ -468,7 +468,7 @@ export default async function HairdryerKoukaiPage() {
         <li>
           ▶{" "}
           <Link href="/reviews/biganki-koukai" className="font-bold text-accent hover:underline">
-            美顔器は後悔する？トリアFRXとRe・De Suhadaのデメリットと選び方
+            トリア 美顔器 FRXは後悔する？Re・De Suhadaとの違いとデメリット・選び方
           </Link>
           （ヘアケアに続いて、スキンケア家電も見直したい方に）
         </li>

@@ -23,7 +23,7 @@ function productJsonLd(name: string, brand: string) {
 
 const PATH = "/reviews/biganki-koukai";
 const TITLE =
-  "美顔器は後悔する？トリアFRXとRe・De Suhadaのデメリットと選び方";
+  "トリア 美顔器 FRXは後悔する？Re・De Suhadaとの違いとデメリット・選び方";
 
 const featureTags: Record<string, string[]> = {
   "tria-frx-beautydevice": ["フラクショナルレーザー方式", "顔専用", "USB-C充電", "1年保証"],
@@ -84,7 +84,7 @@ export async function generateMetadata() {
   return buildMetadata({
     title: TITLE,
     description:
-      "トリア FRX（フラクショナルレーザー）とRe・De Suhada（EMS・LED・温熱）の2台を、方式・価格・使用条件・デメリットで比較。メーカー公式サイトで確認できた情報のみをもとに、向き不向きと選び方を編集部が解説します。",
+      "トリア 美顔器 FRX（フラクショナルレーザー）とRe・De Suhada（EMS・LED・温熱）の違いを、方式・価格・使用条件・デメリットで比較。メーカー公式サイトで確認できた情報をもとに、向き不向きと選び方を編集部が解説します。",
     path: PATH,
     type: "article",
     modifiedTime: "2026-11-01",
