@@ -51,6 +51,8 @@ const nextConfig = {
         "nitori-nd60ul1-washer-vs-panasonic-na-lx129d-washer",
       ],
       "/category/vacuum": ["irobot-roomba-j9plus-vs-makita-cl108fdshw-cleaner"],
+      "/reviews/waterserver-koukai": ["aquaclara-vs-premium-water"],
+      "/category/water-server": ["aquaclara-vs-cosmo-water"],
     };
     const comparisonRedirects = Object.entries(retiredComparisons).flatMap(([destination, slugs]) =>
       slugs.map((slug) => ({ source: `/compare/${slug}`, destination, permanent: true }))
