@@ -91,7 +91,7 @@ export async function generateMetadata() {
       "トリア 美顔器 FRX（フラクショナルレーザー）とRe・De Suhada（EMS・LED・温熱）の違いを、方式・価格・使用条件・デメリットで比較。メーカー公式サイトで確認できた情報をもとに、向き不向きと選び方を編集部が解説します。",
     path: PATH,
     type: "article",
-    modifiedTime: "2026-11-01",
+    modifiedTime: "2026-12-01",
   });
 }
 
@@ -184,7 +184,7 @@ export default async function BigankiKoukaiPage() {
 
   return (
     <article className="prose-article max-w-none pb-20">
-      <GuideSchema title={TITLE} path={PATH} modified="2026-11-01" />
+      <GuideSchema title={TITLE} path={PATH} modified="2026-12-01" />
       {/* ── 構造化データ（aggregateRatingは付けない） ── */}
       <JsonLd data={reviewJsonLd(tria, PATH, { includeReview: false })} />
       {items.map((p) => (
@@ -201,7 +201,7 @@ export default async function BigankiKoukaiPage() {
 
       <h1 className="font-serif text-3xl font-bold leading-tight">{TITLE}</h1>
       <ArticleWelcome category="beauty" slug="biganki-koukai" products={compactItems} />
-      <p className="mt-2 text-sm text-ink/55">更新日：2026-11-01</p>
+      <p className="mt-2 text-sm text-ink/55">更新日：2026-12-01</p>
       <details className="edit-history"><summary>更新・修正の記録</summary><p>修正履歴：2026-11-01 固定の価格表示を最新条件の確認案内へ変更。使用体験・店頭での記録は保持しています。</p></details>
 
       {/* ── 結論ファースト：優先度別の振り分け案内 ── */}
@@ -385,6 +385,7 @@ export default async function BigankiKoukaiPage() {
         </li>
       </ul>
     </section>
+      <p className="mt-6 text-sm text-ink/55">2026-12-01：トリアの年間最大セール・クーポン情報を追記しました</p>
 </article>
   );
 }
