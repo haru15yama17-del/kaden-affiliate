@@ -29,6 +29,29 @@ const PATH = "/reviews/biganki-koukai";
 const TITLE =
   "トリア 美顔器 FRXは後悔する？Re・De Suhadaとの違いとデメリット・選び方";
 
+/** 「使う前の確認事項・手順・注意点」の出典。計測を通らないリンクを作らないよう、URLは文字で示す */
+const CHECKED_AT = "2026-12-01";
+const SOURCES = {
+  triaManual: {
+    label: "TRIA FRX 取扱説明書（トリア公式サイトからリンクされているPDF・日本語部分）",
+    url: "https://cdn.shopify.com/s/files/1/0550/6623/0861/files/Tria-25-PKG-067_HW_FRX_User_Manual_9th_Feb.pdf?v=1770979020",
+  },
+  triaGuide: { label: "トリア公式サイトの使い方ガイド", url: "https://www.trialaser.co.jp/pages/how-to-tria-frx-laser" },
+  redeFaq: { label: "Re・De公式サイトの製品サポート（よくある質問）", url: "https://re-de.jp/support/suhada/" },
+};
+
+function SourceNote({ ids }: { ids: (keyof typeof SOURCES)[] }) {
+  return (
+    <ul className="not-prose mb-4 mt-1 space-y-1 text-xs leading-relaxed text-ink/50">
+      {ids.map((id) => (
+        <li key={id} className="break-all">
+          出典：{SOURCES[id].label} {SOURCES[id].url} （確認日 {CHECKED_AT}）
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 const featureTags: Record<string, string[]> = {
   "tria-frx-beautydevice": ["フラクショナルレーザー方式", "顔専用", "USB-C充電", "1年保証"],
   "rede-suhada-fm01a": ["EMS", "LED（赤・青）", "温熱・振動", "約50g"],
@@ -278,6 +301,60 @@ export default async function BigankiKoukaiPage() {
         EMSのレベルは3段階で、Daily careはEMSなしのモードです。約5分で自動的に電源が切れます。
         肌に傷・湿疹・はれもの・炎症がある場合や、日焼け直後などは使用を避けるよう案内されています。
       </p>
+
+      </section>
+<section className="reading-section">
+<h2>使う前の確認事項・手順・注意点（公式の案内）</h2>
+      <p>
+        メーカー公式の案内を整理しました。使うときは、手元の説明書の最新の記載を優先してください。
+      </p>
+
+      <h3>トリア 美顔器 FRX：使う前の確認事項</h3>
+      <p>
+        取扱説明書では、18歳未満の人と妊娠中・授乳中の人は使わないよう案内されています。
+        皮膚感染症、日焼け、切り傷などで痛みやひりつきがある肌、触ると痛む部分、盛り上がり・硬さ・出血がある部分も対象外です。
+        疾患のある肌や、ピーリング、リサーフェシング、ボトックス、皮膚充填などの施術後のダウンタイム期間も使えません。
+        色素の異常がある場合は、医師への相談が案内されています。
+        眼球やまぶたに使うことや目に向けることは禁止で、目のまわりでは肌の下に骨を感じる範囲に限られます。
+        タトゥーやアートメイクの部分にも使いません。
+      </p>
+      <SourceNote ids={["triaManual"]} />
+
+      <h3>トリア 美顔器 FRX：使い方の手順</h3>
+      <p>
+        初回の前に腕の外側で試し、24時間後に肌の状態を確認します。
+        洗顔して水気を拭き取り、保湿剤、メイク、日焼け止めなどが残らない状態にします。
+        電源を入れてレベルを選び、照射口を肌に水平に当てて、ビープ音を目安にゆっくり左右に滑らせます。
+        公式ガイドは、1週目は必ずレベル1にするよう案内しています。
+        同じ部分へのケアは1日1回までで、次の使用まで24時間以上空けます。
+      </p>
+      <SourceNote ids={["triaManual", "triaGuide"]} />
+
+      <h3>トリア 美顔器 FRX：使用中の注意点</h3>
+      <p>
+        使用中や直後に、刺すような痛み、かゆみ、熱さ、一時的な赤みなどが起こる場合があります。
+        ほかの反応は、説明書の「使用後のお肌の変化」で使う前に確認してください。
+        反応が重く長く続くときは、中止して医師に相談します。
+        赤みや腫れがある間は次のケアをせず、1週間以上続けば使用を中止して医師に相談します。
+        水ぶくれやかさぶたができた場合も中止します。
+      </p>
+      <SourceNote ids={["triaManual"]} />
+
+      <h3>Re・De Suhada：使う前の確認事項</h3>
+      <p>
+        公式のよくある質問では、体調不良や激しい疲労があるとき、ステロイド系ホルモン剤、免疫抑制薬、眠気を誘う薬を服用した場合は、使わないよう案内されています。
+        傷・湿疹・はれもののある部位、皮膚炎や過度の日焼けなどの異常がある場合、当日に脱毛処理をした部位、外科手術を受けた部位、のど・粘膜・まぶたも対象外です。
+        使用を避ける部位は、公式ページの画像でも確認してください。
+      </p>
+      <SourceNote ids={["redeFaq"]} />
+
+      <h3>Re・De Suhada：使用中の注意点</h3>
+      <p>
+        EMSの刺激が強いと感じたら、レベルを下げます。
+        歯に刺激を感じた場合は、レベルを下げ、強く当て過ぎずに部位をずらします。
+        肌にトラブルが起きたときは、治るまで使用をやめて専門医に相談します。
+      </p>
+      <SourceNote ids={["redeFaq"]} />
 
       {/* ── 比較の軸 ── */}
       </section>
