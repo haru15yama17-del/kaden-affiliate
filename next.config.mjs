@@ -29,7 +29,33 @@ const nextConfig = {
       {source: "/reviews/panasonic-nr-b14fw-fridge", destination: "/reviews/panasonic-nr-b16c3-fridge", permanent: true},
       {source: "/reviews/lenovo-ideapad-slim5i-gen9", destination: "/reviews/lenovo-ideapad-slim3-83ka006vjp", permanent: true},
     ];
-    return [...productRedirects, ...fanRedirects, ...retiredFoodDeliveryCompareSlugs.map((slug) => ({
+    // 比較対象の見直し（2026-11-01）で作らなくなった比較ページの転送（permanent: true = 308）。
+    // 両方の商品を扱う比較記事があればその記事へ、同じ種類の商品どうしならカテゴリへ送る
+    const retiredComparisons = {
+      "/reviews/biganki-koukai": ["rede-suhada-fm01a-vs-tria-frx-beautydevice"],
+      "/reviews/hairdryer-koukai": [
+        "brighte-shower-dryer-vs-kinujo-kh301-dryer",
+        "brighte-shower-dryer-vs-panasonic-eh-na0k-dryer",
+        "brighte-shower-dryer-vs-rede-hairdryplus-dr02a",
+        "brighte-shower-dryer-vs-refa-beautech-dryer-splus",
+        "kinujo-kh301-dryer-vs-panasonic-eh-na0k-dryer",
+        "panasonic-eh-na0k-dryer-vs-rede-hairdryplus-dr02a",
+        "panasonic-eh-na0k-dryer-vs-refa-beautech-dryer-splus",
+      ],
+      "/category/aircon": [
+        "daikin-s223ates-aircon-vs-mitsubishi-msz-zw5625s-aircon",
+        "daikin-s223ates-aircon-vs-panasonic-cs-635dex2-aircon",
+      ],
+      "/category/washer": [
+        "iris-flk842-washer-vs-panasonic-na-lx129d-washer",
+        "nitori-nd60ul1-washer-vs-panasonic-na-lx129d-washer",
+      ],
+      "/category/vacuum": ["irobot-roomba-j9plus-vs-makita-cl108fdshw-cleaner"],
+    };
+    const comparisonRedirects = Object.entries(retiredComparisons).flatMap(([destination, slugs]) =>
+      slugs.map((slug) => ({ source: `/compare/${slug}`, destination, permanent: true }))
+    );
+    return [...comparisonRedirects, ...productRedirects, ...fanRedirects, ...retiredFoodDeliveryCompareSlugs.map((slug) => ({
       source: `/compare/${slug}`,
       destination: "/category/food-delivery",
       permanent: true,
