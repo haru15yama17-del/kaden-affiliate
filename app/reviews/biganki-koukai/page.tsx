@@ -95,10 +95,9 @@ export default async function BigankiKoukaiPage() {
   const all = await getAllProducts();
   const triaData = all.find((p) => p.slug === "tria-frx-beautydevice")!;
   const redeData = all.find((p) => p.slug === "rede-suhada-fm01a")!;
-  // この記事だけの表示調整：認可・使用者調査の訴求と、価格差を前提にした表現は出さない（価格は「要確認」のため）
+  // この記事だけの表示調整：価格差を前提にした表現は出さない（価格は「要確認」のため）
   const tria: Product = {
     ...triaData,
-    pros: triaData.pros.filter((x) => !x.includes("FDA")),
     bestFor: triaData.bestFor.map((x) => x.replace("初期費用がかかっても、", "")),
     notFor: triaData.notFor.filter((x) => !x.includes("予算")),
   };
