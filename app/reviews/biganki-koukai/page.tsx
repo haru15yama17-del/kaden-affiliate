@@ -1,4 +1,5 @@
 import { ArticleWelcome, ReadingPause } from "@/components/ReadingGuide";
+import { ArticleSaleBox } from "@/components/ArticleSaleBox";
 import { GuideSchema } from "@/components/GuideSchema";
 import Link from "next/link";
 import { getAllProducts } from "@/lib/data";
@@ -20,6 +21,9 @@ function productJsonLd(name: string, brand: string) {
     brand: { "@type": "Brand", name: brand },
   };
 }
+
+// 期間限定のセール欄を期限後に自動で消すため、定期的に再生成する
+export const revalidate = 3600;
 
 const PATH = "/reviews/biganki-koukai";
 const TITLE =
@@ -219,6 +223,8 @@ export default async function BigankiKoukaiPage() {
           価格は時期・ストアにより変動します。購入前に必ず公式サイトで最新の価格・在庫・使用条件をご確認ください。
         </p>
       </div>
+
+      <ArticleSaleBox slug="biganki-koukai" />
 
       <section className="reading-section">
 <h2>2台をざっくり比較</h2>
