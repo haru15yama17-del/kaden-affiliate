@@ -9,40 +9,10 @@ import { AffiliateButtons } from "@/components/AffiliateButtons";
 import { CampaignBanner } from "@/components/CampaignBanner";
 import { ComparisonTable } from "@/components/ComparisonTable";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import type { Product } from "@/data/types";
 
 // キャンペーン期間の判定をリクエスト時刻ベースにするため、ビルド時に固定されないよう定期再生成する
 export const revalidate = 3600;
-
-function HaruBubble({
-  label,
-  children,
-  storeNote,
-}: {
-  label: string;
-  children: ReactNode;
-  /** 任意の「店頭メモ」。未指定（空）のときは何も表示しない */
-  storeNote?: ReactNode;
-}) {
-  return (
-    <div className="not-prose my-5 flex items-start gap-3">
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent/15 text-2xl">
-        🙋‍♀️
-      </div>
-      <div className="relative flex-1 rounded-2xl rounded-tl-none border border-accent/20 bg-blush/40 p-4">
-        <p className="mb-1 text-xs font-bold uppercase tracking-wide text-accent/75">{label}</p>
-        <div className="text-sm text-ink/75 leading-relaxed">{children}</div>
-        {storeNote && (
-          <div className="mt-3 border-t border-accent/15 pt-3 text-sm leading-relaxed text-ink/75">
-            <p className="mb-1 text-xs font-bold uppercase tracking-wide text-accent/75">店頭メモ</p>
-            {storeNote}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
 
 /** 各商品の Product 構造化データ（price不明のためoffersは含めない） */
 function productJsonLd(name: string, brand: string) {
@@ -57,36 +27,51 @@ function productJsonLd(name: string, brand: string) {
 const PATH = "/reviews/waterserver-koukai";
 const TITLE = "ウォーターサーバーは共働き世帯に必要？アクアクララ・フレシャス・プレミアムウォーターを比較";
 
+/** 各社の公式サイトで確認した内容の出典（商品データの source）。計測を通らないリンクを作らないよう、URLは文字で示す */
+function SourceLine({ p }: { p: Product }) {
+  if (!p.source) return null;
+  const all = [{ label: p.source.label, url: p.source.url }, ...(p.source.extra ?? [])];
+  return (
+    <ul className="not-prose mb-4 mt-1 space-y-1 text-xs leading-relaxed text-ink/50">
+      {all.map((s) => (
+        <li key={s.url} className="break-all">
+          出典：{s.label} {s.url} （確認日 {p.source!.checkedAt}）
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** ざっくり比較表用に「水の種類・電気代目安・卓上型の有無・最大の強み」だけへ絞ったスペック */
 const compactSpecs: Record<string, { label: string; value: string }[]> = {
   "aquaclara": [
     { label: "水の種類", value: "RO水（純水にミネラル添加）" },
     { label: "電気代目安", value: "使用条件・電力契約により異なります" },
     { label: "卓上型の有無", value: "あり（AQUA SLIM S）" },
-    { label: "最大の強み", value: "注文ノルマなしで気軽に始められること" },
+    { label: "特徴", value: "月々の注文ノルマがない（メーカー案内）" },
   ],
   "frecious": [
     { label: "水の種類", value: "天然水（軽量パック式）" },
     { label: "電気代目安", value: "使用条件・電力契約により異なります" },
     { label: "卓上型の有無", value: "あり（dewo mini）" },
-    { label: "最大の強み", value: "軽量パックで交換がラク・エコ機能が豊富" },
+    { label: "特徴", value: "軽量パック（使い捨て）方式。エコモードなどの省エネ機能あり（メーカー公表）" },
   ],
   "premium-water": [
-    { label: "水の種類", value: "天然水（全国8採水地）" },
+    { label: "水の種類", value: "天然水" },
     { label: "電気代目安", value: "使用条件・電力契約により異なります" },
     { label: "卓上型の有無", value: "あり（スリムサーバー）" },
-    { label: "最大の強み", value: "機種と契約プランの選択肢（総支払額・解約条件を確認）" },
+    { label: "特徴", value: "機種・契約プランが複数ある（総支払額・解約条件を確認）" },
   ],
 };
 
 const faq = [
   {
     q: "ウォーターサーバーの月額料金に含まれるものは何ですか？",
-    a: "一般的にサーバーのレンタル料金と水代が中心で、電気代は別途かかることが多いです。電気代は機種・運転時間・電力契約により異なります。契約前に対象機種の消費電力や運転条件を各社公式サイトで確認してください。",
+    a: "月額料金に何が含まれるかは、会社・プランによって異なります。電気代は機種・運転時間・電力契約によっても変わります。契約前に、料金の内訳と対象機種の消費電力や運転条件を各社公式サイトで確認してください。",
   },
   {
     q: "解約金はかかりますか？",
-    a: "3社とも最低利用期間が設定されている場合が多く、期間内に解約すると解約金が発生することがあります。契約前に最低利用期間・解約条件を必ず公式サイトで確認してください。",
+    a: "最低利用期間や解約金の有無は、会社・プランによって異なります。各社の公式サイトでは、プレミアムウォーターは「もっとPREMIUM」の最低利用期間を5年、フレシャスはレンタルプランで契約後3年未満に契約を終了すると解約金が発生すると案内しています。アクアクララは確認できていないため、契約前に最低利用期間・解約条件を公式サイトで確認してください。",
   },
   {
     q: "子育て向けプランは何を確認すればいいですか？",
@@ -94,7 +79,7 @@ const faq = [
   },
   {
     q: "卓上型と据え置き型、どちらを選べばいいですか？",
-    a: "3社とも卓上型（アクアクララ AQUA SLIM S／フレシャス dewo mini／プレミアムウォーター スリムサーバー）を用意しています。キッチンの設置スペースが限られる家庭は卓上型、家族の人数が多く使用量が多い家庭は据え置き型を検討するのが基本です。",
+    a: "各社の公式サイトでは、アクアクララは AQUA SLIM S、フレシャスは dewo mini、プレミアムウォーターはスリムサーバー（ショートタイプ）が卓上型として案内されています。設置スペースや使う水の量に合わせて、卓上型か据え置き型かを検討してください。",
   },
 ];
 
@@ -105,7 +90,7 @@ export async function generateMetadata() {
       "共働き・子育て世帯がウォーターサーバーを検討する際の悩み別に、アクアクララ・フレシャス・プレミアムウォーターを水の種類・電気代目安・卓上型の有無で比較します。",
     path: PATH,
     type: "article",
-    modifiedTime: "2026-11-01",
+    modifiedTime: "2026-12-03",
   });
 }
 
@@ -124,33 +109,9 @@ export default async function WaterserverKoukaiPage() {
     specs: compactSpecs[p.slug] ?? [],
   }));
 
-  // 実際に店頭で見た内容があるときだけ、商品slugをキーに追記する（空のときは何も表示されない）
-  const storeNotes: Record<string, ReactNode> = {};
-
-  const haruContents: Record<string, ReactNode> = {
-    "aquaclara": (
-      <>
-        <p>子育て中の友人に勧められて調べたのが最初のきっかけでした。一番ホッとしたのは「注文ノルマがない」という点。水を頼み忘れて余らせがちな私には合っていそうだと感じました。</p>
-        <p className="mt-2">RO水なので天然水特有のミネラル感は控えめですが、そのぶん品質が安定しているとのことで、赤ちゃんのミルク用に選ぶ家庭が多いというのも納得でした。</p>
-      </>
-    ),
-    "frecious": (
-      <>
-        <p>店頭で実際にボトルを持たせてもらったとき、想像より軽くて驚きました。上部に持ち上げず交換できるタイプもあり、非力な私でも扱えそうな安心感がありました。</p>
-        <p className="mt-2">天然水の飲みやすさとデザイン性の高さも魅力で、リビングに置いても生活感が出にくいのは地味に嬉しいポイントでした。</p>
-      </>
-    ),
-    "premium-water": (
-      <>
-        <p>シリーズ・デザインの選択肢が多く、インテリアに合わせて選べるのが印象的でした。長く使うほど料金が下がっていくプランもあり、「とりあえず1年は続けるつもり」という人には検討しやすそうです。</p>
-        <p className="mt-2">子育てプランでは設置料が無料になるなど、赤ちゃんがいる家庭向けの配慮がある点も好印象でした。</p>
-      </>
-    ),
-  };
-
   return (
     <article className="prose-article max-w-none pb-20">
-      <GuideSchema title={TITLE} path={PATH} modified="2026-11-01" />
+      <GuideSchema title={TITLE} path={PATH} modified="2026-12-03" />
       {/* ── 構造化データ ── */}
       <JsonLd data={reviewJsonLd(cv, PATH, { includeReview: false })} />
       <JsonLd data={faqJsonLd(faq)} />
@@ -168,18 +129,16 @@ export default async function WaterserverKoukaiPage() {
 
       <h1 className="font-serif text-3xl font-bold leading-tight">{TITLE}</h1>
       <ArticleWelcome category="water-server" slug="waterserver-koukai" products={compactItems} />
-      <p className="mt-2 text-sm text-ink/55">更新日：2026-11-01</p>
-      <details className="edit-history"><summary>更新・修正の記録</summary><p>修正履歴：2026-11-01 比較・利用条件の説明を見直しました。体験談と店頭での会話は当時の記録として掲載しており、個人の感想は性能や現在の契約条件を保証するものではありません。</p></details>
-      <details className="edit-history"><summary>更新・修正の記録</summary><p>修正履歴：2026-11-01 固定の価格表示を最新条件の確認案内へ変更。使用体験・店頭での記録は保持しています。</p></details>
+      <p className="mt-2 text-sm text-ink/55">更新日：2026-12-03</p>
+      <details className="edit-history"><summary>更新・修正の記録</summary><p>修正履歴：2026-11-01 比較・利用条件の説明と、固定の価格表示を見直しました。2026-12-03 出典のない感想・評判の表現を削除し、公式サイトで確認できた内容には出典（URL・確認日）を付けました。筆者の体験談と店頭レポートは、確認のため一時的に削除しています。</p></details>
 
       <p>
-        共働き・子育て世帯では、家事の時短だけでなく「赤ちゃんのミルクに使う水」「水道水のまま飲むことへの漠然とした不安」を理由に、
         ウォーターサーバーは、月額費用や解約条件が会社・プランによって異なります。水の交換方法や置き場所と合わせて、ご家庭で続けられる条件を確認しましょう。
       </p>
       <p>
-        この記事では、注文ノルマの有無・水の交換のしやすさ・長期的なお得さという3つの悩みを軸に、
-        アクアクララ・フレシャス・プレミアムウォーターの3社を比較します。効果を誇張せず、公表されている情報のみで比較していますので、
-        検討の材料としてお使いください。
+        この記事では、注文ノルマの有無・パックやボトルの扱い・契約条件とデザインという3つの悩みを軸に、
+        アクアクララ・フレシャス・プレミアムウォーターの3社を比較します。各社の公式サイトで確認できた内容には、メーカーの公表として出典（URL・確認日）を付けています。
+        確認できなかった内容は載せていません。検討の材料としてお使いください。
       </p>
 
       {/* ── 診断ブロック：3つの悩みから選ぶ ── */}
@@ -189,11 +148,11 @@ export default async function WaterserverKoukaiPage() {
         </p>
         <ul className="space-y-2 text-sm font-medium text-ink">
           <li>
-            📦 <strong>注文ノルマなしで気軽に始めたい</strong>
+            📦 <strong>月々の注文ノルマがない会社を選びたい</strong>
             　→ <span className="text-accent">アクアクララ</span>
           </li>
           <li>
-            🪶 <strong>水の交換を軽くラクにしたい・天然水がいい</strong>
+            🪶 <strong>軽量パックで天然水を選びたい</strong>
             　→ <span className="text-accent">フレシャス</span>
           </li>
           <li>
@@ -208,7 +167,7 @@ export default async function WaterserverKoukaiPage() {
       <ComparisonTable items={compactItems} highlightBest={false} />
       <p className="text-sm text-ink/55">
         ※「優劣」ではなく「どの悩みを解決したいか」を軸にしているため、おすすめバッジは表示していません。
-        電気代目安は各社公表の機種別レンジであり、実際の電気代は使用状況によって変動します。
+        電気代は、機種や使用状況によって変動します。
         価格は変動するため、各社公式サイトで最新情報をご確認ください。
       </p>
 
@@ -217,10 +176,10 @@ export default async function WaterserverKoukaiPage() {
       ================================================================ */}
       </section>
 <section className="reading-section">
-<h2>① アクアクララ——注文ノルマなしで気軽に始めたい方に</h2>
+<h2>① アクアクララ——月々の注文ノルマがない会社を選びたい方に</h2>
       <p>
-        アクアクララはRO水（純水にミネラルを添加した水）を採用しています。お試しを希望する場合は、実施状況・対象地域・期間・終了後の条件を公式サイトで確認してください。
-        <strong>注文ノルマがなく、使うペースに合わせて続けられる</strong>ため、水の消費量が読みにくい家庭でも始めやすい選択肢です。
+        アクアクララは、RO膜でろ過した水のミネラルを調整した水とメーカーが公表しています。お試しを希望する場合は、実施状況・対象地域・期間・終了後の条件を公式サイトで確認してください。
+        <strong>月々の注文ノルマはない</strong>とメーカーが案内しています。ただし、1回の注文には最低本数があります（メーカーの案内）。
       </p>
 
       <div className="mt-4 rounded-xl border-2 border-ok/30 bg-ok/10 p-3.5">
@@ -240,18 +199,17 @@ export default async function WaterserverKoukaiPage() {
         </ul>
       </div>
 
-      <HaruBubble label="はるの感想" storeNote={storeNotes["aquaclara"]}>{haruContents["aquaclara"]}</HaruBubble>
+      <SourceLine p={aquaclara} />
 
       <AffiliateButtons aff={aquaclara.affiliate} productName={aquaclara.name} />
 
       </section>
 <ReadingPause category="water-server" slug="waterserver-koukai" />
 <section className="reading-section">
-<h2>② フレシャス——水の交換を軽くラクにしたい・天然水がいい方に</h2>
+<h2>② フレシャス——軽量パックで天然水を選びたい方に</h2>
       <p>
-        フレシャスは富士・朝霧高原などの天然水を、軽量パック（使い捨て）で届けてくれるのが特徴です。
-        <strong>ボトルの上げ下ろしが負担になりやすい方</strong>や、天然水の飲みやすさを重視したい方に向いています。
-        静音設計のモデルもあり、寝室近くに置きたい場合にも検討しやすい選択肢です。
+        フレシャスは、富士・朝霧高原・木曽の天然水を、軽量パック（使い捨てのワンウェイ方式）で届けるとメーカーが公表しています。
+        <strong>静音設計</strong>のモデルがあり、メーカーは寝室にも置けると案内しています。
       </p>
 
       <div className="mt-4 rounded-xl border-2 border-ok/30 bg-ok/10 p-3.5">
@@ -271,7 +229,7 @@ export default async function WaterserverKoukaiPage() {
         </ul>
       </div>
 
-      <HaruBubble label="はるの店頭レポート">{haruContents["frecious"]}</HaruBubble>
+      <SourceLine p={frecious} />
 
       <AffiliateButtons aff={frecious.affiliate} productName={frecious.name} />
       <CampaignBanner slug={frecious.slug} />
@@ -280,9 +238,9 @@ export default async function WaterserverKoukaiPage() {
 <section className="reading-section">
 <h2>③ プレミアムウォーター——契約条件とデザインを比較したい方に</h2>
       <p>
-        プレミアムウォーターは全国8採水地の天然水を扱い、nendoコラボモデルなどデザイン性の高いシリーズが豊富です。
+        プレミアムウォーターは、非加熱処理の天然水を、使い切りのペットボトル（ワンウェイ方式）で届けるとメーカーが公表しています。nendoとのコラボモデル（AURA Water Server）も案内されています。
         <strong>機種・契約プラン・子育て向けの条件の違い</strong>もあり、
-        月々の費用だけでなく、想定する利用期間の総支払額と途中解約時の費用を比較してください。
+        月々の費用だけでなく、最低利用期間・想定する利用期間の総支払額・途中解約時の費用を比較してください。
       </p>
 
       <div className="mt-4 rounded-xl border-2 border-ok/30 bg-ok/10 p-3.5">
@@ -302,7 +260,7 @@ export default async function WaterserverKoukaiPage() {
         </ul>
       </div>
 
-      <HaruBubble label="はるの感想" storeNote={storeNotes["premium-water"]}>{haruContents["premium-water"]}</HaruBubble>
+      <SourceLine p={premiumWater} />
 
       <AffiliateButtons aff={premiumWater.affiliate} productName={premiumWater.name} />
 
@@ -317,17 +275,17 @@ export default async function WaterserverKoukaiPage() {
       </p>
       <ul>
         <li>
-          <strong>注文ノルマなしで気軽に始めたい</strong> → アクアクララ
+          <strong>月々の注文ノルマがない会社を選びたい</strong> → アクアクララ
         </li>
         <li>
-          <strong>水の交換を軽くラクにしたい・天然水がいい</strong> → フレシャス
+          <strong>軽量パックで天然水を選びたい</strong> → フレシャス
         </li>
         <li>
           <strong>契約条件とデザインを比較したい</strong> → プレミアムウォーター
         </li>
       </ul>
       <p>
-        3社とも卓上型を用意しているため、設置スペースに不安がある家庭でも検討しやすくなっています。
+        3社とも、卓上型の機種が公式サイトで案内されています（出典は各社の項目に記載）。設置スペースに不安がある場合は、卓上型の機種も確認してください。
         価格・キャンペーン内容は変動するため、契約前に各社公式サイトで最新情報をご確認ください。
       </p>
 
@@ -345,9 +303,9 @@ export default async function WaterserverKoukaiPage() {
 
       </section>
 <section className="reading-section">
-<h2>あわせて読みたい——共働き世帯の時短をもっとラクに</h2>
+<h2>あわせて読みたい——調理や食材準備の負担も見直したい方へ</h2>
       <p>
-        ウォーターサーバーと合わせて、調理の時短・食材準備の負担も見直すと、暮らし全体がさらにラクになりやすくなります。
+        ウォーターサーバーと合わせて、調理や食材準備の負担も見直したい方は、こちらもご覧ください。
       </p>
       <ul>
         <li>

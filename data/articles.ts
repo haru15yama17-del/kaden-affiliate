@@ -76,6 +76,6 @@ export const articles: Article[] = [
     slug: "waterserver-koukai",
     title: "ウォーターサーバー3社を比較",
     category: "water-server",
-    description: "アクアクララ・フレシャス・プレミアムウォーターを注文ノルマ・水交換・お得さで比較",
+    description: "アクアクララ・フレシャス・プレミアムウォーターを注文ノルマ・水交換・契約条件で比較",
   },
 ];

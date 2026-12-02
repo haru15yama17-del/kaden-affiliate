@@ -172,6 +172,9 @@ export default async function ReviewPage({ params }: { params: { slug: string } 
         <p className="mt-2 text-xs text-ink/50">
           出典：
           <a href={p.source.url} target="_blank" rel="noopener noreferrer nofollow">{p.source.label}</a>
+          {p.source.extra?.map((e) => (
+            <span key={e.url}>、<a href={e.url} target="_blank" rel="noopener noreferrer nofollow">{e.label}</a></span>
+          ))}
           （{p.source.checkedAt}確認）。価格・仕様は変更される場合があります。
         </p>
       )}

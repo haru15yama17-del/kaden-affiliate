@@ -982,33 +982,33 @@
     "category": "water-server",
     "priceRange": "月額 約3,300〜4,400円",
     "specs": [
-      {"label": "水の種類", "value": "天然水（全国8採水地）"},
-      {"label": "処理方法", "value": "非加熱処理"},
-      {"label": "子育てプラン", "value": "対象年齢・機種・契約期間・適用条件を公式サイトで確認"},
-      {"label": "デザイン", "value": "nendoコラボモデルあり（取扱状況は公式サイトで確認）"},
-      {"label": "ボトル", "value": "使い切りペットボトル方式"}
+      {"label": "水の種類", "value": "天然水"},
+      {"label": "処理方法", "value": "非加熱処理（メーカー公表）"},
+      {"label": "子育てプラン", "value": "マムクラブ（未就学のお子様や妊婦の方がいるご家庭限定とメーカーが案内。申込時の書類・利用期間などの条件は公式サイトで確認）"},
+      {"label": "デザイン", "value": "nendoとのコラボモデル（AURA Water Server）があるとメーカーが公表（取扱状況は公式サイトで確認）"},
+      {"label": "ボトル", "value": "使い切りのペットボトル（ワンウェイ方式。メーカー公表）"},
+      {"label": "卓上型", "value": "スリムサーバーに卓上型（ショートタイプ）がある（メーカー公表）"}
     ],
     "pros": [
-      "非加熱の天然水で口当たりがまろやか",
-      "子育て向けプランの対象条件を確認して検討できる",
-      "デザイン性が高くインテリアに馴染む"
+      "非加熱処理の天然水で、口当たりの良さとまろやかさがあるとメーカーが説明している",
+      "子育て向けのマムクラブがあり、未就学のお子様や妊婦の方がいるご家庭が対象とメーカーが案内している",
+      "nendoとのコラボモデル（AURA Water Server）があるとメーカーが公表している"
     ],
     "cons": [
-      "ボトルが上部設置のモデルは交換時に重い",
-      "プラン・解約時期により解約金が発生する場合がある",
-      "月額は浄水型より高め"
+      "最低利用期間はプランにより異なり、「もっとPREMIUM」は5年とメーカーが案内している",
+      "マムクラブは申込時に母子手帳などの写しの提出が必要で、沖縄・離島は対象外とメーカーが案内している"
     ],
     "bestFor": [
       "水の種類と用途に応じた使用条件を確認して選びたい家庭",
-      "天然水のおいしさを重視する人",
-      "見た目にこだわりたい人"
+      "天然水を選びたい人",
+      "nendoコラボなど、サーバーのデザインの選択肢を比べたい人"
     ],
     "notFor": [
-      "とにかく水代を安く抑えたい人",
-      "ボトル交換の手間を避けたい人"
+      "子育てプラン（マムクラブ）を使いたいが、未就学のお子様や妊婦の方がいない家庭"
     ],
     "rating": 4.2,
     "reviewSummary": "",
+    "source": {"label": "プレミアムウォーター公式サイト（水について）", "url": "https://premium-water.net/water/", "checkedAt": "2026-12-03", "extra": [{"label": "AURA Water Server", "url": "https://premium-water.net/waterserver/aura/"}, {"label": "スリムサーバー", "url": "https://premium-water.net/waterserver/slim_server4/"}, {"label": "配送・ボトル", "url": "https://premium-water.net/reason/delivery/"}, {"label": "マムクラブ", "url": "https://premium-water.net/momclub/"}, {"label": "料金プラン（最低利用期間）", "url": "https://premium-water.net/price/motto/"}]},
     "affiliate": {"officialUrl": "https://px.a8.net/svt/ejp?a8mat=4B5RS9+D2CGOI+2NB4+5ZEMQ", "ctaLabel": "公式サイトで料金を見る"},
     "competitors": ["cosmo-water"],
     "updatedAt": "2026-06-04"
@@ -1020,21 +1020,21 @@
     "category": "water-server",
     "priceRange": "月額 約4,100円〜（天然水24L目安）",
     "specs": [
-      {"label": "水の種類", "value": "天然水"},
-      {"label": "ボトル交換", "value": "足元ラクラク交換"},
-      {"label": "鮮度", "value": "使うごとに凹むボトルで空気接触を防止"},
-      {"label": "エコモード", "value": "あり（電気代節約）"},
-      {"label": "チャイルドロック", "value": "あり"}
+      {"label": "水の種類", "value": "天然水（採水地は静岡・京都・大分とメーカーが案内）"},
+      {"label": "ボトル交換", "value": "足元ボトルで交換（メーカー公表）"},
+      {"label": "鮮度", "value": "使った分だけボトルが収縮し、外気に触れにくいとメーカーが説明"},
+      {"label": "エコモード", "value": "あり（ボタンで切り替え。メーカー公表）"},
+      {"label": "チャイルドロック", "value": "あり（「常時ロック」「常時フリー」「ボタンを押したときのみ作動」の3モード。メーカー公表）"},
+      {"label": "サイズ", "value": "幅30cm・奥行34cm・高さ110cm（smartプラス。メーカー公表）"}
     ],
     "pros": [
-      "ボトルが足元交換で重い水を持ち上げなくて済む（女性に高評価）",
-      "天然水の鮮度を保つボトル設計",
-      "エコモードで電気代を抑えられる"
+      "ボトルを足元に置け、持ち上げずに交換できるとメーカーが案内している",
+      "使った分だけボトルが収縮し、外気に触れにくいとメーカーが説明している",
+      "エコモードとチャイルドロックがある（メーカー公表）"
     ],
     "cons": [
-      "月額は浄水型より高め",
-      "プラン・解約時期により解約金が発生する場合がある",
-      "水ボトルの保管スペースが必要"
+      "規定利用期間内（smartプラスは2年、smartプラスNextは3年）にサーバーを交換または解約すると費用がかかるとメーカーが案内している",
+      "解約の受付は電話のみとメーカーが案内している"
     ],
     "bestFor": [
       "ボトル交換の重さがつらい人",
@@ -1042,11 +1042,11 @@
       "小さい子のいる家庭"
     ],
     "notFor": [
-      "水代以外の費用も含めて支出を抑えたい人",
-      "ボトル保管場所がない狭い家"
+      "卓上サイズを探している人（公式の機種一覧はすべて高さ110cm）"
     ],
     "rating": 4.3,
     "reviewSummary": "",
+    "source": {"label": "コスモウォーター公式サイト（smartプラス）", "url": "https://www.cosmowater.com/waterserver/smartplus/", "checkedAt": "2026-12-03", "extra": [{"label": "お水について", "url": "https://www.cosmowater.com/water/"}, {"label": "鮮度への取り組み", "url": "https://www.cosmowater.com/commit/keep-fresh/"}, {"label": "メンテナンス", "url": "https://www.cosmowater.com/commit/maintenance/"}, {"label": "解約・交換の費用", "url": "https://www.cosmowater.com/fee/cancellation/"}]},
     "affiliate": {"officialUrl": "https://px.a8.net/svt/ejp?a8mat=4B7USV+EAZZ1U+4K9C+NUMHT", "ctaLabel": "詳細・料金を見る"},
     "competitors": ["premium-water"],
     "updatedAt": "2026-06-04"
@@ -1058,32 +1058,32 @@
     "category": "water-server",
     "priceRange": "月額 約3,300〜4,700円",
     "specs": [
-      {"label": "水の種類", "value": "天然水（富士・朝霧高原など）"},
-      {"label": "ボトル", "value": "軽量パック（使い捨て）"},
-      {"label": "デザイン", "value": "グッドデザイン賞受賞モデルあり"},
-      {"label": "静音設計", "value": "あり"}
+      {"label": "水の種類", "value": "天然水（富士・朝霧高原・木曽。メーカー公表）"},
+      {"label": "ボトル", "value": "軽量パック（使い捨てのワンウェイ方式。容量は機種により異なる。メーカー公表）"},
+      {"label": "デザイン", "value": "グッドデザイン賞を受賞したモデルがあるとメーカーが公表（Slatなど）"},
+      {"label": "静音設計", "value": "あり（メーカーは寝室にも置ける静音設計と案内）"},
+      {"label": "卓上型", "value": "dewo miniは卓上型とメーカーが公表"},
+      {"label": "省エネ機能", "value": "エコモードなどの省エネ機能あり（メーカー公表）"}
     ],
     "pros": [
-      "軽量パックで交換がラク",
-      "デザイン性が高くおしゃれ",
-      "静音設計で寝室にも置きやすい"
+      "軽量パック（使い捨てのワンウェイ方式）を採用しているとメーカーが公表している",
+      "グッドデザイン賞を受賞したモデルがあるとメーカーが公表している",
+      "静音設計で、寝室にも置けるとメーカーが案内している"
     ],
     "cons": [
-      "月額がやや高め",
-      "採水地は選べない",
-      "契約期間の縛りあり"
+      "レンタルプランで契約後（またはサーバー交換後）3年未満に契約を終了すると解約金が発生するとメーカーが案内している"
     ],
     "bestFor": [
-      "デザイン重視のおしゃれな家庭",
-      "交換の軽さを重視する人",
-      "静音を求める人"
+      "サーバーのデザインを比べて選びたい人",
+      "パックの軽さを重視する人",
+      "静音性を重視する人"
     ],
     "notFor": [
-      "水代以外の費用も含めて支出を抑えたい人",
-      "安さ最優先の人"
+      "契約から3年未満での解約を考えている人（解約金が発生する場合）"
     ],
     "rating": 4.1,
     "reviewSummary": "",
+    "source": {"label": "フレシャス公式サイト（水について）", "url": "https://www.frecious.jp/about/", "checkedAt": "2026-12-03", "extra": [{"label": "dewo mini", "url": "https://www.frecious.jp/dewomini/"}, {"label": "Slat", "url": "https://www.frecious.jp/slat/"}, {"label": "dewo", "url": "https://www.frecious.jp/dewo/"}, {"label": "解約金について", "url": "https://www.frecious.jp/faq/price/a4.php"}]},
     "affiliate": {"officialUrl": "https://px.a8.net/svt/ejp?a8mat=4B5RS9+CAD38Y+2B8Y+5YJRM", "ctaLabel": "公式サイトで料金を見る"},
     "competitors": ["premium-water"],
     "updatedAt": "2026-06-04"
@@ -1095,16 +1095,18 @@
     "category": "water-server",
     "priceRange": "月額 約3,000円台〜（RO水）",
     "specs": [
-      {"label": "水の種類", "value": "RO水（純水にミネラル添加）"},
+      {"label": "水の種類", "value": "RO水（RO膜でろ過後にミネラルを調整。メーカー公表）"},
       {"label": "お試し", "value": "お試しの実施状況・期間・対象地域・終了後の条件を公式で確認"},
-      {"label": "ボトル", "value": "リターナブル方式（回収・再利用）"},
-      {"label": "子育て応援プラン", "value": "あり"},
-      {"label": "サポート", "value": "あんしんサポート（別途料金）"}
+      {"label": "ボトル", "value": "リターナブル方式（回収型・繰り返し使用。メーカー公表）"},
+      {"label": "子育てプラン", "value": "子育てアクアプランがある（メーカー公表）"},
+      {"label": "サポート", "value": "あんしんサポート（サポート料がかかる。専門スタッフによる配達設置・定期メンテナンス・故障対応を含むとメーカーが案内）"},
+      {"label": "卓上型", "value": "AQUA SLIM Sは卓上型とメーカーが公表"},
+      {"label": "注文", "value": "月々の注文ノルマはないが、1回の注文には最低本数がある（メーカー案内）"}
     ],
     "pros": [
       "お試しを検討する場合は、利用条件を確認してから申し込む",
-      "ROろ過後にミネラルを添加した水を採用",
-      "サポート体制が充実"
+      "RO膜でろ過後にミネラルを調整した水を採用しているとメーカーが公表している",
+      "メーカーは「いつでも変わらない安定した品質」でお水を届けると公表している"
     ],
     "cons": [
       "天然水ではなくRO水",
@@ -1113,8 +1115,7 @@
     ],
     "bestFor": [
       "お試しの条件を確認してから導入を決めたい人",
-      "水の品質管理と使用条件を確認して選びたい家庭",
-      "安定品質を求める人"
+      "水の品質管理と使用条件を確認して選びたい家庭"
     ],
     "notFor": [
       "天然水にこだわる人",
@@ -1122,6 +1123,7 @@
     ],
     "rating": 4.0,
     "reviewSummary": "",
+    "source": {"label": "アクアクララ公式サイト", "url": "https://www.aquaclara.co.jp/", "checkedAt": "2026-12-03", "extra": [{"label": "お水について", "url": "https://www.aquaclara.co.jp/about/water/"}, {"label": "AQUA SLIM S", "url": "https://www.aquaclara.co.jp/product/server/slim-s/"}]},
     "affiliate": {"officialUrl": "https://px.a8.net/svt/ejp?a8mat=4B5RS9+DBVECY+YK6+5YZ76", "ctaLabel": "無料お試しを見る"},
     "competitors": [],
     "updatedAt": "2026-06-04"
