@@ -38,7 +38,7 @@ const SOURCES = {
   },
   triaWarranty: { label: "トリア公式サイト「配送・保証・返品」ページ", url: "https://www.trialaser.co.jp/pages/warranty", checked: "2026-12-03" },
   triaGuide: { label: "トリア公式サイトの使い方ガイド", url: "https://www.trialaser.co.jp/pages/how-to-tria-frx-laser", checked: "2026-12-01" },
-  redeFaq: { label: "Re・De公式サイトの製品サポート（よくある質問）", url: "https://re-de.jp/support/suhada/", checked: "2026-12-01" },
+  redeFaq: { label: "Re・De公式サイトの製品サポート（よくある質問）", url: "https://re-de.jp/support/suhada/", checked: "2026-12-03" },
 };
 
 function SourceNote({ ids }: { ids: (keyof typeof SOURCES)[] }) {
@@ -353,8 +353,9 @@ export default async function BigankiKoukaiPage() {
       <h3>Re・De Suhada：使用中の注意点</h3>
       <p>
         EMSの刺激が強いと感じたら、レベルを下げます。
-        歯に刺激を感じた場合は、レベルを下げ、強く当て過ぎずに部位をずらします。
-        肌にトラブルが起きたときは、治るまで使用をやめて専門医に相談します。
+        Lift care RED/BLUEの使用時に歯に痛みを感じた場合は、歯の神経に刺激を与えることがあり、特に歯に詰め物がある人は注意が必要とされています。
+        その場合はEMSのレベルを下げ、強く当て過ぎずに部位をずらします。
+        肌にトラブルが起きたときは、肌の状態が治るまで使用せず、専門医に相談します。
       </p>
       <SourceNote ids={["redeFaq"]} />
 
@@ -471,7 +472,7 @@ export default async function BigankiKoukaiPage() {
       </ul>
     </section>
       <p className="mt-6 text-sm text-ink/55">2026-12-01：トリアの年間最大セール・クーポン情報を追記しました</p>
-      <p className="mt-1 text-sm text-ink/55">2026-12-03：トリアの保証期間の記述を、公式サイトの記載に合わせて修正しました</p>
+      <p className="mt-1 text-sm text-ink/55">2026-12-03：トリアの保証期間と、Re・De Suhadaの注意点の記述を、公式サイトの記載に合わせて修正しました</p>
 </article>
   );
 }
