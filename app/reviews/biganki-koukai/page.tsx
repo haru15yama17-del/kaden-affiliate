@@ -30,14 +30,15 @@ const TITLE =
   "トリア 美顔器 FRXは後悔する？Re・De Suhadaとの違いとデメリット・選び方";
 
 /** 「使う前の確認事項・手順・注意点」の出典。計測を通らないリンクを作らないよう、URLは文字で示す */
-const CHECKED_AT = "2026-12-01";
 const SOURCES = {
   triaManual: {
     label: "TRIA FRX 取扱説明書（トリア公式サイトからリンクされているPDF・日本語部分）",
     url: "https://cdn.shopify.com/s/files/1/0550/6623/0861/files/Tria-25-PKG-067_HW_FRX_User_Manual_9th_Feb.pdf?v=1770979020",
+    checked: "2026-12-01",
   },
-  triaGuide: { label: "トリア公式サイトの使い方ガイド", url: "https://www.trialaser.co.jp/pages/how-to-tria-frx-laser" },
-  redeFaq: { label: "Re・De公式サイトの製品サポート（よくある質問）", url: "https://re-de.jp/support/suhada/" },
+  triaWarranty: { label: "トリア公式サイト「配送・保証・返品」ページ", url: "https://www.trialaser.co.jp/pages/warranty", checked: "2026-12-03" },
+  triaGuide: { label: "トリア公式サイトの使い方ガイド", url: "https://www.trialaser.co.jp/pages/how-to-tria-frx-laser", checked: "2026-12-01" },
+  redeFaq: { label: "Re・De公式サイトの製品サポート（よくある質問）", url: "https://re-de.jp/support/suhada/", checked: "2026-12-01" },
 };
 
 function SourceNote({ ids }: { ids: (keyof typeof SOURCES)[] }) {
@@ -45,7 +46,7 @@ function SourceNote({ ids }: { ids: (keyof typeof SOURCES)[] }) {
     <ul className="not-prose mb-4 mt-1 space-y-1 text-xs leading-relaxed text-ink/50">
       {ids.map((id) => (
         <li key={id} className="break-all">
-          出典：{SOURCES[id].label} {SOURCES[id].url} （確認日 {CHECKED_AT}）
+          出典：{SOURCES[id].label} {SOURCES[id].url} （確認日 {SOURCES[id].checked}）
         </li>
       ))}
     </ul>
@@ -53,7 +54,7 @@ function SourceNote({ ids }: { ids: (keyof typeof SOURCES)[] }) {
 }
 
 const featureTags: Record<string, string[]> = {
-  "tria-frx-beautydevice": ["フラクショナルレーザー方式", "顔専用", "USB-C充電", "1年保証"],
+  "tria-frx-beautydevice": ["フラクショナルレーザー方式", "顔専用", "USB-C充電"],
   "rede-suhada-fm01a": ["EMS", "LED（赤・青）", "温熱・振動", "約50g"],
 };
 
@@ -63,7 +64,7 @@ const compactSpecs: Record<string, { label: string; value: string }[]> = {
     { label: "方式", value: "フラクショナルレーザー" },
     { label: "使用部位", value: "顔専用" },
     { label: "本体質量", value: "" },
-    { label: "保証", value: "1年保証" },
+    { label: "保証", value: "1年間（公式サイトの保証ページ）。取扱説明書は2年間" },
   ],
   "rede-suhada-fm01a": [
     { label: "方式", value: "EMS・LED・振動・温熱" },
@@ -110,7 +111,7 @@ export async function generateMetadata() {
       "トリア 美顔器 FRX（フラクショナルレーザー）とRe・De Suhada（EMS・LED・温熱）の違いを、方式・使用条件・デメリットで比較。メーカー公式サイトで確認できた情報をもとに、向き不向きと選び方を編集部が解説します。",
     path: PATH,
     type: "article",
-    modifiedTime: "2026-12-01",
+    modifiedTime: "2026-12-03",
   });
 }
 
@@ -210,7 +211,7 @@ export default async function BigankiKoukaiPage() {
 
   return (
     <article className="prose-article max-w-none pb-20">
-      <GuideSchema title={TITLE} path={PATH} modified="2026-12-01" />
+      <GuideSchema title={TITLE} path={PATH} modified="2026-12-03" />
       {/* ── 構造化データ（aggregateRatingは付けない） ── */}
       <JsonLd data={reviewJsonLd(tria, PATH, { includeReview: false })} />
       {items.map((p) => (
@@ -227,7 +228,7 @@ export default async function BigankiKoukaiPage() {
 
       <h1 className="font-serif text-3xl font-bold leading-tight">{TITLE}</h1>
       <ArticleWelcome category="beauty" slug="biganki-koukai" products={compactItems} />
-      <p className="mt-2 text-sm text-ink/55">更新日：2026-12-01</p>
+      <p className="mt-2 text-sm text-ink/55">更新日：2026-12-03</p>
       <details className="edit-history"><summary>更新・修正の記録</summary><p>修正履歴：2026-11-01 固定の価格表示を最新条件の確認案内へ変更。使用体験・店頭での記録は保持しています。</p></details>
 
       {/* ── 結論ファースト：優先度別の振り分け案内 ── */}
@@ -410,7 +411,7 @@ export default async function BigankiKoukaiPage() {
             </tr>
             <tr className="border-t border-ink/10">
               <td className="p-3 font-medium text-ink/60">保証</td>
-              <td className="p-3">1年保証</td>
+              <td className="p-3">1年間（公式サイトの保証ページ）。取扱説明書は2年間</td>
               <td className="p-3"></td>
             </tr>
             <tr className="border-t border-ink/10">
@@ -423,7 +424,11 @@ export default async function BigankiKoukaiPage() {
         <p className="px-3 pb-3 pt-1 text-xs text-ink/45">
           ※メーカー公式サイトの記載をもとにした表です。空欄は記載を確認できなかった項目です。
           方式が異なるため、出力・波長などの数値は比較していません。最新情報は必ず公式サイトでご確認ください。
+          トリアの保証期間は、公式サイトの保証ページと取扱説明書で記載が異なります（商品ページは確認できませんでした）。購入前に販売元で確認してください。
         </p>
+        <div className="px-3 pb-3">
+          <SourceNote ids={["triaWarranty", "triaManual"]} />
+        </div>
       </div>
 
       <div className="not-prose my-5 rounded-xl border border-accent/25 bg-blush/40 p-4 text-sm text-ink/75">
@@ -466,6 +471,7 @@ export default async function BigankiKoukaiPage() {
       </ul>
     </section>
       <p className="mt-6 text-sm text-ink/55">2026-12-01：トリアの年間最大セール・クーポン情報を追記しました</p>
+      <p className="mt-1 text-sm text-ink/55">2026-12-03：トリアの保証期間の記述を、公式サイトの記載に合わせて修正しました</p>
 </article>
   );
 }
