@@ -8,7 +8,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { AffiliateButtons } from "@/components/AffiliateButtons";
 import { CampaignBanner } from "@/components/CampaignBanner";
-import { Rating } from "@/components/Rating";
 import Link from "next/link";
 
 // キャンペーン期間の判定をリクエスト時刻ベースにするため、ビルド時に固定されないよう定期再生成する
@@ -22,18 +21,11 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   const c = categoryMap[params.slug];
   if (!c) return {};
   return buildMetadata({
-    title: `${c.name}おすすめランキング｜編集部が比較して厳選`,
-    description: `${c.name}のおすすめを編集部評価でランキング。価格帯・主要スペック・向き不向きを比較して紹介します。`,
+    title: `${c.name}の比較一覧｜掲載商品を並べて確認`,
+    description: `${c.name}の掲載商品を、主要スペック・購入前の確認点・向き不向きの観点で並べて紹介します。掲載順は優劣を示すものではありません。`,
     path: `/ranking/${c.slug}`,
   });
 }
-
-const rankMeta = [
-  null,
-  { badge: "rank-badge-1", border: "border-gold/50",   bg: "bg-amber-50"   },
-  { badge: "rank-badge-2", border: "border-slate-300", bg: "bg-slate-50"   },
-  { badge: "rank-badge-3", border: "border-orange-700/30", bg: "bg-orange-50/60" },
-];
 
 export default async function RankingPage({ params }: { params: { slug: string } }) {
   const c = categoryMap[params.slug];
@@ -47,13 +39,13 @@ export default async function RankingPage({ params }: { params: { slug: string }
         items={[
           { name: "トップ", path: "/" },
           { name: c.name, path: `/category/${c.slug}` },
-          { name: "ランキング", path: `/ranking/${c.slug}` },
+          { name: "比較一覧", path: `/ranking/${c.slug}` },
         ]}
       />
 
-      <h1 className="font-serif text-3xl font-bold">{c.name}おすすめランキング</h1>
+      <h1 className="font-serif text-3xl font-bold">{c.name}の比較一覧</h1>
       <p className="mt-2 max-w-2xl text-sm text-ink/65">
-        評価軸：{c.selectionPoints.join("・")}。編集部評価の高い順に紹介します。
+        選び方のポイント：{c.selectionPoints.join("・")}。掲載順は優劣を示すものではありません。
       </p>
 
       <ArticleWelcome category={c.slug}/>
@@ -69,33 +61,14 @@ export default async function RankingPage({ params }: { params: { slug: string }
         </ul>
       </div>
 
-      <ol className="space-y-5">
-        {items.map((p, i) => {
-          const rank = i + 1;
-          const meta = rank <= 3 ? rankMeta[rank] : null;
-
+      <ul className="space-y-5">
+        {items.map((p) => {
           return (
             <li
               key={p.slug}
-              className={`overflow-hidden rounded-2xl border-2 transition-shadow hover:shadow-card-hover ${
-                meta ? `${meta.border} ${meta.bg}` : "border-ink/10 bg-white"
-              }`}
+              className="overflow-hidden rounded-2xl border-2 border-ink/10 bg-white transition-shadow hover:shadow-card-hover"
             >
               <div className="flex flex-col sm:flex-row">
-                {/* Rank badge */}
-                <div
-                  className={`flex items-center justify-center py-5 sm:w-20 ${
-                    meta ? meta.badge : "bg-ink/8"
-                  }`}
-                >
-                  <div className="text-center">
-                    <span className={`block font-serif text-3xl font-black leading-none ${meta ? "text-white" : "text-ink/50"}`}>
-                      {rank}
-                    </span>
-                    <span className={`text-xs ${meta ? "text-white/80" : "text-ink/40"}`}>位</span>
-                  </div>
-                </div>
-
                 {/* Content */}
                 <div className="flex-1 p-4 sm:p-5">
                   <div className="flex flex-wrap items-start justify-between gap-2">
@@ -111,7 +84,6 @@ export default async function RankingPage({ params }: { params: { slug: string }
                         {p.name}
                       </Link>
                       <div className="mt-1.5 flex flex-wrap items-center gap-3">
-                        {p.rating != null && <Rating value={p.rating} size="sm" />}
                         <span className="text-sm font-bold text-accent">{p.priceRange}</span>
                       </div>
                     </div>
@@ -150,7 +122,7 @@ export default async function RankingPage({ params }: { params: { slug: string }
             </li>
           );
         })}
-      </ol>
+      </ul>
     </div>
   );
 }

@@ -60,8 +60,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const hasReviewSummary = Boolean((SHOW_REVIEW_VOICES && body.reviewStats) ||body.reviewDetail || p.reviewSummary);
   const reviewPart = hasReviewSummary ? "、口コミ要約" : "";
   return buildMetadata({
-    title: body.buyingComparison ? `${p.name}の仕様と選び方｜購入前の確認ポイント` : `${p.name}のレビュー・評価｜スペックと良い点・気になる点を整理`,
-    description: body.buyingComparison ? `${p.name}を公式仕様から紹介。容量・構成とご家庭の使い方を照合し、購入条件を確認できます。` : `${p.name}（${p.priceRange}）を編集部が評価。スペック、メリット・デメリット${reviewPart}、競合比較、向き不向きまで解説します。`,
+    title: body.buyingComparison ? `${p.name}の仕様と選び方｜購入前の確認ポイント` : `${p.name}のレビュー｜スペックと良い点・気になる点を整理`,
+    description: body.buyingComparison ? `${p.name}を公式仕様から紹介。容量・構成とご家庭の使い方を照合し、購入条件を確認できます。` : `${p.name}（${p.priceRange}）を編集部が確認。スペック、メリット・デメリット${reviewPart}、競合比較、向き不向きまで解説します。`,
     path: `/reviews/${p.slug}`,
     type: "article",
     image: p.image || undefined,
@@ -114,7 +114,7 @@ export default async function ReviewPage({ params }: { params: { slug: string } 
       <CampaignBanner slug={p.slug} />
 
       {/* Title */}
-      <h1 className="font-serif text-3xl font-bold leading-tight">{p.name}{body.buyingComparison ? "の仕様と選び方" : "のレビュー・評価"}</h1>
+      <h1 className="font-serif text-3xl font-bold leading-tight">{p.name}{body.buyingComparison ? "の仕様と選び方" : "のレビュー"}</h1>
       <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-ink/55">
         {p.rating != null && <Rating value={p.rating} />}
         <span>価格帯：<strong className="text-accent">{p.priceRange}</strong></span>
@@ -126,7 +126,7 @@ export default async function ReviewPage({ params }: { params: { slug: string } 
       {body.buyingComparison && <aside className="not-prose my-5 rounded-xl border border-accent/25 bg-blush/50 p-4 text-sm leading-relaxed"><strong>メーカー公開情報に基づく商品紹介です</strong><p className="mt-2">実機の使用レビューではありません。旧掲載商品の体験談・評価点は引き継いでいません。写真・仕様・購入先はこの製品の情報です。</p></aside>}
       <div className="quick-match not-prose"><span>こんな暮らしに</span><p>{p.bestFor[0] || "使いたい場面と仕様を確認して選びましょう。"}</p></div>
       <h2>はじめに</h2>
-      <p>{body.intro ? <RichText text={body.intro} /> : `${p.name}を、${cat.selectionPoints.slice(0, 3).join("・")}の観点で評価しました。結論から言うと、${p.bestFor[0]}に向いた選択肢です。`}</p>
+      <p>{body.intro ? <RichText text={body.intro} /> : `${p.name}を、${cat.selectionPoints.slice(0, 3).join("・")}の観点で確認しました。結論から言うと、${p.bestFor[0]}に向いた選択肢です。`}</p>
 
       {body.buyingComparison && <section className="not-prose my-8">
         <h2 className="font-serif text-xl font-bold text-ink">わが家の使い方に合う？購入前に見比べるポイント</h2>

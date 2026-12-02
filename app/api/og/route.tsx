@@ -90,7 +90,7 @@ export async function GET(req: NextRequest) {
               fontSize: "15px",
             }}
           >
-            ✓ 評価軸を公開
+            ✓ 確認できた情報にもとづく
           </div>
           <div
             style={{

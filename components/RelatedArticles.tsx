@@ -18,9 +18,11 @@ export function RelatedArticles({ items }: { items: Product[] }) {
                 <p className="line-clamp-2 text-sm font-medium text-ink transition-colors group-hover:text-accent">
                   {p.name}
                 </p>
-                <div className="mt-1">
-                  {p.rating != null && <Rating value={p.rating} size="sm" />}
-                </div>
+                {p.rating != null && (
+                  <div className="mt-1">
+                    <Rating value={p.rating} size="sm" />
+                  </div>
+                )}
               </div>
               <span className="shrink-0 text-sm font-bold text-accent">→</span>
             </Link>

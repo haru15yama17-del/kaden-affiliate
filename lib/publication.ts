@@ -3,6 +3,7 @@ import purchaseCorrections from "@/data/purchase-link-corrections.json";
 import { productPhoto } from "@/lib/productPhotos";
 import correctedSlugs from "@/data/editorial-correction-products.json";
 import corrections from "@/data/editorial-corrections.json";
+import { site } from "@/data/site";
 import type { Product } from "@/data/types";
 
 export const PRICE_NOTICE = "要確認（時期により変動）";
@@ -56,5 +57,7 @@ export function publishProduct(p: Product): Product {
     bestFor: p.bestFor.filter(s => !money.test(s)),
     notFor: p.notFor.filter(s => !money.test(s)),
     reviewSummary: money.test(p.reviewSummary) ? "" : p.reviewSummary,
+    // 採点の根拠がない「編集部評価」は表示しない（★・比較表の行・reviewRating・評価順の並びが止まる）。元データは変えない
+    rating: site.showEditorialRating ? p.rating : undefined,
   };
 }
