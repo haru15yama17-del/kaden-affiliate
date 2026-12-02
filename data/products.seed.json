@@ -976,6 +976,46 @@
     }
   },
   {
+    "slug": "aquaclara",
+    "name": "アクアクララ",
+    "brand": "アクアクララ",
+    "category": "water-server",
+    "priceRange": "月額 約3,000円台〜（RO水）",
+    "specs": [
+      {"label": "水の種類", "value": "RO水（RO膜でろ過後にミネラルを調整。メーカー公表）"},
+      {"label": "お試し", "value": "お試しの実施状況・期間・対象地域・終了後の条件を公式で確認"},
+      {"label": "ボトル", "value": "リターナブル方式（回収型・繰り返し使用。メーカー公表）"},
+      {"label": "子育てプラン", "value": "子育てアクアプランがある（メーカー公表）"},
+      {"label": "サポート", "value": "あんしんサポート（サポート料がかかる。専門スタッフによる配達設置・定期メンテナンス・故障対応を含むとメーカーが案内）"},
+      {"label": "卓上型", "value": "AQUA SLIM Sは卓上型とメーカーが公表"},
+      {"label": "注文", "value": "月々の注文ノルマはないが、1回の注文には最低本数がある（メーカー案内）"}
+    ],
+    "pros": [
+      "お試しを検討する場合は、利用条件を確認してから申し込む",
+      "RO膜でろ過後にミネラルを調整した水を採用しているとメーカーが公表している",
+      "メーカーは「いつでも変わらない安定した品質」でお水を届けると公表している"
+    ],
+    "cons": [
+      "天然水ではなくRO水",
+      "リターナブルボトルの保管・回収が必要",
+      "あんしんサポート料が別途かかる"
+    ],
+    "bestFor": [
+      "お試しの条件を確認してから導入を決めたい人",
+      "水の品質管理と使用条件を確認して選びたい家庭"
+    ],
+    "notFor": [
+      "天然水にこだわる人",
+      "ボトル回収の手間を避けたい人"
+    ],
+    "rating": 4.0,
+    "reviewSummary": "",
+    "source": {"label": "アクアクララ公式サイト", "url": "https://www.aquaclara.co.jp/", "checkedAt": "2026-12-03", "extra": [{"label": "お水について", "url": "https://www.aquaclara.co.jp/about/water/"}, {"label": "AQUA SLIM S", "url": "https://www.aquaclara.co.jp/product/server/slim-s/"}]},
+    "affiliate": {"officialUrl": "https://px.a8.net/svt/ejp?a8mat=4B5RS9+DBVECY+YK6+5YZ76", "ctaLabel": "無料お試しを見る"},
+    "competitors": [],
+    "updatedAt": "2026-06-04"
+  },
+  {
     "slug": "premium-water",
     "name": "プレミアムウォーター",
     "brand": "プレミアムウォーター",
@@ -1089,84 +1129,6 @@
     "updatedAt": "2026-06-04"
   },
   {
-    "slug": "aquaclara",
-    "name": "アクアクララ",
-    "brand": "アクアクララ",
-    "category": "water-server",
-    "priceRange": "月額 約3,000円台〜（RO水）",
-    "specs": [
-      {"label": "水の種類", "value": "RO水（RO膜でろ過後にミネラルを調整。メーカー公表）"},
-      {"label": "お試し", "value": "お試しの実施状況・期間・対象地域・終了後の条件を公式で確認"},
-      {"label": "ボトル", "value": "リターナブル方式（回収型・繰り返し使用。メーカー公表）"},
-      {"label": "子育てプラン", "value": "子育てアクアプランがある（メーカー公表）"},
-      {"label": "サポート", "value": "あんしんサポート（サポート料がかかる。専門スタッフによる配達設置・定期メンテナンス・故障対応を含むとメーカーが案内）"},
-      {"label": "卓上型", "value": "AQUA SLIM Sは卓上型とメーカーが公表"},
-      {"label": "注文", "value": "月々の注文ノルマはないが、1回の注文には最低本数がある（メーカー案内）"}
-    ],
-    "pros": [
-      "お試しを検討する場合は、利用条件を確認してから申し込む",
-      "RO膜でろ過後にミネラルを調整した水を採用しているとメーカーが公表している",
-      "メーカーは「いつでも変わらない安定した品質」でお水を届けると公表している"
-    ],
-    "cons": [
-      "天然水ではなくRO水",
-      "リターナブルボトルの保管・回収が必要",
-      "あんしんサポート料が別途かかる"
-    ],
-    "bestFor": [
-      "お試しの条件を確認してから導入を決めたい人",
-      "水の品質管理と使用条件を確認して選びたい家庭"
-    ],
-    "notFor": [
-      "天然水にこだわる人",
-      "ボトル回収の手間を避けたい人"
-    ],
-    "rating": 4.0,
-    "reviewSummary": "",
-    "source": {"label": "アクアクララ公式サイト", "url": "https://www.aquaclara.co.jp/", "checkedAt": "2026-12-03", "extra": [{"label": "お水について", "url": "https://www.aquaclara.co.jp/about/water/"}, {"label": "AQUA SLIM S", "url": "https://www.aquaclara.co.jp/product/server/slim-s/"}]},
-    "affiliate": {"officialUrl": "https://px.a8.net/svt/ejp?a8mat=4B5RS9+DBVECY+YK6+5YZ76", "ctaLabel": "無料お試しを見る"},
-    "competitors": [],
-    "updatedAt": "2026-06-04"
-  },
-  {
-    "slug": "oisix",
-    "name": "オイシックス（Oisix）",
-    "brand": "オイシックス・ラ・大地",
-    "category": "food-delivery",
-    "priceRange": "お試しセット1,980円（通常の約75%OFF）",
-    "specs": [
-      {"label": "特徴", "value": "有機・特別栽培野菜とミールキット"},
-      {"label": "お試しセット", "value": "1,980円"},
-      {"label": "ミールキット", "value": "Kit Oisix（主菜＋副菜が約20分）"},
-      {"label": "配送エリア", "value": "全国"},
-      {"label": "勝手に定期化", "value": "なし（お試し後の自動加入なし）"}
-    ],
-    "pros": [
-      "ミールキットの献立・味の満足度が高い",
-      "お試しセットが1,980円と破格で始めやすい",
-      "有機・特別栽培などの表示を商品ごとに確認して選べる"
-    ],
-    "cons": [
-      "スーパーより食材単価が高め",
-      "条件により送料が発生",
-      "賞味期限が短めの商品もある"
-    ],
-    "bestFor": [
-      "質の良い時短ごはんを求める共働き家庭",
-      "まずお試しで味を確かめたい人",
-      "食の安全にこだわる人"
-    ],
-    "notFor": [
-      "とにかく食費を抑えたい人",
-      "大容量を安く買いたい人"
-    ],
-    "rating": 4.4,
-    "reviewSummary": "",
-    "affiliate": {"officialUrl": "https://www.oisix.com/", "ctaLabel": "公式サイトを見る", "isAffiliateLink": false},
-    "competitors": ["yoshikei", "coopdeli"],
-    "updatedAt": "2026-06-04"
-  },
-  {
     "slug": "yoshikei",
     "name": "ヨシケイ",
     "brand": "ヨシケイ",
@@ -1238,6 +1200,44 @@
     "affiliate": {"officialUrl": "https://px.a8.net/svt/ejp?a8mat=4B7XX6+50ZTGA+3YYE+15RK35", "ctaLabel": "ワタミの宅食ダイレクトを見る"},
     "competitors": [],
     "updatedAt": "2026-07-28"
+  },
+  {
+    "slug": "oisix",
+    "name": "オイシックス（Oisix）",
+    "brand": "オイシックス・ラ・大地",
+    "category": "food-delivery",
+    "priceRange": "お試しセット1,980円（通常の約75%OFF）",
+    "specs": [
+      {"label": "特徴", "value": "有機・特別栽培野菜とミールキット"},
+      {"label": "お試しセット", "value": "1,980円"},
+      {"label": "ミールキット", "value": "Kit Oisix（主菜＋副菜が約20分）"},
+      {"label": "配送エリア", "value": "全国"},
+      {"label": "勝手に定期化", "value": "なし（お試し後の自動加入なし）"}
+    ],
+    "pros": [
+      "ミールキットの献立・味の満足度が高い",
+      "お試しセットが1,980円と破格で始めやすい",
+      "有機・特別栽培などの表示を商品ごとに確認して選べる"
+    ],
+    "cons": [
+      "スーパーより食材単価が高め",
+      "条件により送料が発生",
+      "賞味期限が短めの商品もある"
+    ],
+    "bestFor": [
+      "質の良い時短ごはんを求める共働き家庭",
+      "まずお試しで味を確かめたい人",
+      "食の安全にこだわる人"
+    ],
+    "notFor": [
+      "とにかく食費を抑えたい人",
+      "大容量を安く買いたい人"
+    ],
+    "rating": 4.4,
+    "reviewSummary": "",
+    "affiliate": {"officialUrl": "https://www.oisix.com/", "ctaLabel": "公式サイトを見る", "isAffiliateLink": false},
+    "competitors": ["yoshikei", "coopdeli"],
+    "updatedAt": "2026-06-04"
   },
   {
     "slug": "coopdeli",
